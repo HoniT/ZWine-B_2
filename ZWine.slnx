@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ZWine.Api/ZWine.Api.csproj" />
+    <Project Path="src/ZWine.Application/ZWine.Application.csproj" />
+    <Project Path="src/ZWine.Domain/ZWine.Domain.csproj" />
+    <Project Path="src/ZWine.Infrastructure/ZWine.Infrastructure.csproj" />
+  </Folder>
+</Solution>

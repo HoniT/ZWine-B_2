@@ -1,0 +1,74 @@
+@model ZWine.Domain.Emails.StuckOrdersSummaryEmailModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Alert: Stuck Orders - ZWine</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Georgia, 'Times New Roman', Times, serif; background-color: #f4f1ea;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="min-height: 100vh;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="max-width: 480px; background-color: #ffffff; border-top: 4px solid #800020; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <tr>
+                        <td style="padding: 40px 32px;">
+                            
+                            <div style="margin-bottom: 30px; text-align: center;">
+                                <h1 style="margin: 0; font-size: 28px; letter-spacing: 2px; color: #800020; text-transform: uppercase;">ZWINE</h1>
+                                <span style="display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #800020; font-weight: bold; letter-spacing: 1px; margin-top: 5px;">ADMIN ALERT</span>
+                            </div>
+
+                            <h2 style="margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a;">
+                                Action Required,
+                            </h2>
+                            
+                            <p style="margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.6; color: #4a4a4a;">
+                                There are currently <strong style="color: #800020; font-size: 16px;">@Model.TotalStuckOrders</strong> orders that have been marked as <em>Paid</em> for over an hour but have not yet been processed. Please review them in the dashboard.
+                            </p>
+                            
+                            <div style="background-color: #f9f9f9; padding: 20px; border-radius: 4px; margin-bottom: 32px;">
+                                <h3 style="margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: bold; color: #1a1a1a; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px;">
+                                    Orders Requiring Attention
+                                </h3>
+                                
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                    @foreach (var order in Model.OrdersRequiringAttention)
+                                    {
+                                        <tr>
+                                            <td style="padding: 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #4a4a4a; border-bottom: 1px solid #e0e0e0;">
+                                                <strong style="color: #1a1a1a;">#@order.OrderId</strong><br/>
+                                                <span style="font-size: 12px; color: #666666; display: inline-block; margin-top: 4px;">@order.CustomerEmail</span>
+                                            </td>
+                                            <td align="right" style="padding: 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #1a1a1a; border-bottom: 1px solid #e0e0e0;">
+                                                <strong>₾@order.TotalAmount.ToString("F2")</strong><br/>
+                                                <span style="font-size: 12px; color: #666666; display: inline-block; margin-top: 4px;">Paid at @order.PaidDate.ToString("HH:mm")</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+
+                            <div style="text-align: center; margin-bottom: 32px;">
+                                <a href="@Model.AdminDashboardUrl" style="display: inline-block; background-color: #800020; color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">
+                                    Go to Dashboard
+                                </a>
+                            </div>
+                            
+                            <p style="margin: 40px 0 0 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.5; color: #1a1a1a; font-style: italic;">
+                                Automated Alert,<br/>
+                                <span style="font-weight: 600; color: #800020;">The ZWine Server</span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+                
+                <p style="margin: 24px 0 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #888888; text-align: center;">
+                    This is an internal system notification. Do not forward to customers.<br/>
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,97 @@
+@model ZWine.Domain.Emails.OrderReceiptModel    
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Receipt - ZWine</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Georgia, 'Times New Roman', Times, serif; background-color: #f4f1ea;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="min-height: 100vh;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="max-width: 480px; background-color: #ffffff; border-top: 4px solid #800020; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <tr>
+                        <td style="padding: 40px 32px;">
+                            
+                            <div style="margin-bottom: 30px; text-align: center;">
+                                <h1 style="margin: 0; font-size: 28px; letter-spacing: 2px; color: #800020; text-transform: uppercase;">ZWINE</h1>
+                                <span style="display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #800020; font-weight: bold; letter-spacing: 1px; margin-top: 5px;">ORDER RECEIPT</span>
+                            </div>
+
+                            <h2 style="margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 20px; font-weight: 600; color: #1a1a1a;">
+                                Hello @Model.CustomerName,
+                            </h2>
+                            
+                            <p style="margin: 0 0 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.6; color: #4a4a4a;">
+                                Thank you for your purchase! We're getting your order ready to be shipped. Here is your receipt for order <strong>#@Model.OrderNumber</strong>.
+                            </p>
+                            
+                            <div style="background-color: #f9f9f9; padding: 20px; border-radius: 4px; margin-bottom: 32px;">
+                                <h3 style="margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: bold; color: #1a1a1a; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px;">
+                                    Order Summary
+                                </h3>
+                                
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                    @foreach (var item in Model.Items)
+                                    {
+                                        <tr>
+                                            <td style="padding: 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #4a4a4a;">
+                                                @item.Quantity x @item.ProductName 
+                                            </td>
+                                            <td align="right" style="padding: 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #1a1a1a;">
+                                                ₾@item.Price.ToString("F2")
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top: 12px; border-top: 1px solid #e0e0e0;">
+                                    <tr>
+                                        <td style="padding-top: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #666666;">
+                                            Subtotal
+                                        </td>
+                                        <td align="right" style="padding-top: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #666666;">
+                                            ₾@Model.Subtotal.ToString("F2")
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding-top: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #666666;">
+                                            Shipping
+                                        </td>
+                                        <td align="right" style="padding-top: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #666666;">
+                                            ₾@Model.ShippingCost.ToString("F2")
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding-top: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: bold; color: #800020;">
+                                            Total
+                                        </td>
+                                        <td align="right" style="padding-top: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: bold; color: #800020;">
+                                            ₾@Model.TotalAmount.ToString("F2")
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <p style="margin: 0 0 32px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 1.6; color: #777777;">
+                                If you have any questions about your order, simply reply to this email or contact our support team.
+                            </p>
+                            
+                            <p style="margin: 40px 0 0 0; font-family: Georgia, serif; font-size: 16px; line-height: 1.5; color: #1a1a1a; font-style: italic;">
+                                Cheers,<br/>
+                                <span style="font-weight: 600; color: #800020;">The ZWine Team</span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+                
+                <p style="margin: 24px 0 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #888888; text-align: center;">
+                    This is an automated notification. Please do not reply to this email.<br/>
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
